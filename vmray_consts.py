@@ -26,7 +26,9 @@ VMRAY_ERROR_IOCS_NOT_FINISHED = "IOCs are not finished"
 VMRAY_ERROR_FILE_EXISTS = "File already exists"
 VMRAY_ERROR_REST_API = "REST API Error"
 VMRAY_ERROR_CODE_MSG = "Error code unavailable"
-VMRAY_ERROR_MSG_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+VMRAY_ERROR_MSG_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 VMRAY_PARSE_ERROR_MSG = "Unable to parse the error message. Please check the asset configuration and|or action parameters"
 VMRAY_ERROR_SERVER_RES = "Error processing server response. {}"
 VMRAY_INVALID_INTEGER_ERROR_MSG = "Please provide a valid integer value in the {}"

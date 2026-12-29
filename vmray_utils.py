@@ -26,6 +26,8 @@ class ScreenshotLogEntry:
         parts = [part.strip() for part in line.split(INDEX_LOG_DELIMITER)]
 
         if len(parts) < 4:
-            raise ValueError(f"Expected at least 4 parts separated by `{INDEX_LOG_DELIMITER}`, got {len(parts)}")
+            raise ValueError(
+                f"Expected at least 4 parts separated by `{INDEX_LOG_DELIMITER}`, got {len(parts)}"
+            )
 
         return cls(filename=parts[-1])

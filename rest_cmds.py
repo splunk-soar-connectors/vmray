@@ -79,7 +79,9 @@ class VMRay(VMRayRESTAPI):
 
         return cur_version >= wanted_version
 
-    def get_analyses(self, last_analysis_id: int = -1, limit: Optional[int] = None) -> dict[str, Any]:
+    def get_analyses(
+        self, last_analysis_id: int = -1, limit: Optional[int] = None
+    ) -> dict[str, Any]:
         if limit is None:
             limit = self.items_per_request
         params = {"_order": "asc"}
@@ -97,7 +99,9 @@ class VMRay(VMRayRESTAPI):
         data = self.call("GET", "/rest/analysis", params=params)
         return data
 
-    def get_submissions(self, last_submission_id: int = -1, limit: Optional[int] = None) -> dict[str, Any]:
+    def get_submissions(
+        self, last_submission_id: int = -1, limit: Optional[int] = None
+    ) -> dict[str, Any]:
         if limit is None:
             limit = self.items_per_request
         params = {"_order": "asc"}
@@ -238,9 +242,13 @@ class VMRay(VMRayRESTAPI):
         if not self.has_at_least_version(4, 2, 0):
             return None
 
-        child_submissions = self.call("GET", f"/rest/submission?submission_parent_submission_id={submission_id}")
+        child_submissions = self.call(
+            "GET", f"/rest/submission?submission_parent_submission_id={submission_id}"
+        )
 
-        child_submission_ids = [{"child_submission_id": child["submission_id"]} for child in child_submissions]
+        child_submission_ids = [
+            {"child_submission_id": child["submission_id"]} for child in child_submissions
+        ]
 
         return {"child_submission_ids": child_submission_ids}
 
@@ -249,11 +257,15 @@ class VMRay(VMRayRESTAPI):
 
         child_sample_ids = {}
         if "sample_child_sample_ids" in info:
-            child_sample_ids = [{"child_sample_id": child} for child in info["sample_child_sample_ids"]]
+            child_sample_ids = [
+                {"child_sample_id": child} for child in info["sample_child_sample_ids"]
+            ]
 
         parent_sample_ids = {}
         if "sample_parent_sample_ids" in info:
-            parent_sample_ids = [{"parent_sample_id": parent} for parent in info["sample_parent_sample_ids"]]
+            parent_sample_ids = [
+                {"parent_sample_id": parent} for parent in info["sample_parent_sample_ids"]
+            ]
 
         recursive_sample_ids = {
             "parent_sample_ids": parent_sample_ids,
@@ -377,7 +389,9 @@ class SummaryV2:
             return score
         return "n/a"
 
-    def _resolve_refs(self, data: Union[list[dict[str, Any]], dict[str, Any]]) -> Iterator[dict[str, Any]]:
+    def _resolve_refs(
+        self, data: Union[list[dict[str, Any]], dict[str, Any]]
+    ) -> Iterator[dict[str, Any]]:
         if not data:
             return
 

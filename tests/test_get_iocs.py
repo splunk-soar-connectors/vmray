@@ -29,7 +29,9 @@ from vmray_consts import VMRAY_ERROR_IOCS_NOT_FINISHED
         ),
     ],
 )
-def test_iocs_finished_within_timeout(mocker, last_status, expected, api_call_count, send_progress_call_count):
+def test_iocs_finished_within_timeout(
+    mocker, last_status, expected, api_call_count, send_progress_call_count
+):
     sample_id = "87"
     timeout = 2
 
@@ -57,7 +59,9 @@ def test_iocs_finished_within_timeout(mocker, last_status, expected, api_call_co
 
     api_mock.get_sample_iocs.side_effect = results
 
-    result = vmray_connector._iocs_finished_within_timeout(api_mock, sample_id, timeout, time_to_wait_min=1)
+    result = vmray_connector._iocs_finished_within_timeout(
+        api_mock, sample_id, timeout, time_to_wait_min=1
+    )
     assert result is not None
     assert result == expected
 
@@ -110,9 +114,13 @@ def test_get_iocs(mocker, timed_out):
     if timed_out:
         assert result == ("APP_ERROR", (VMRAY_ERROR_IOCS_NOT_FINISHED, None))
     else:
-        SAMPLE_IOCS_RESULT[1]["sample_id"] = SAMPLE_IOCS_RESULT[1]["sample_id"].format(sample_id=sample_id)
+        SAMPLE_IOCS_RESULT[1]["sample_id"] = SAMPLE_IOCS_RESULT[1]["sample_id"].format(
+            sample_id=sample_id
+        )
         assert result == SAMPLE_IOCS_RESULT
 
         api_mock.get_sample_iocs.assert_called_once_with(sample_id, all_artifacts=False)
-        vmray_connector._iocs_finished_within_timeout.assert_called_once_with(api_mock, sample_id, timeout)
+        vmray_connector._iocs_finished_within_timeout.assert_called_once_with(
+            api_mock, sample_id, timeout
+        )
         vmray_connector.save_progress.assert_called_once_with("IOCs are finished")

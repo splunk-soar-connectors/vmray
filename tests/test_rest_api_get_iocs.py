@@ -48,4 +48,6 @@ def test_get_sample_iocs(mocker, all_artifacts, expected_query_str):
     assert result is not None
     assert result == SAMPLE_IOCS_REST_API_RESULT
 
-    vmray_api.call.assert_called_once_with("GET", f"/rest/sample/{sample_id}/iocs{expected_query_str}")
+    vmray_api.call.assert_called_once_with(
+        "GET", f"/rest/sample/{sample_id}/iocs{expected_query_str}"
+    )

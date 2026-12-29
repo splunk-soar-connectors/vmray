@@ -80,20 +80,26 @@ class VMRayConnector(BaseConnector):
             try:
                 if not float(parameter).is_integer():
                     return (
-                        action_result.set_status(phantom.APP_ERROR, VMRAY_INVALID_INTEGER_ERROR_MSG.format(key)),
+                        action_result.set_status(
+                            phantom.APP_ERROR, VMRAY_INVALID_INTEGER_ERROR_MSG.format(key)
+                        ),
                         None,
                     )
 
                 parameter = int(parameter)
             except Exception:  # pylint: disable=broad-except
                 return (
-                    action_result.set_status(phantom.APP_ERROR, VMRAY_INVALID_INTEGER_ERROR_MSG.format(key)),
+                    action_result.set_status(
+                        phantom.APP_ERROR, VMRAY_INVALID_INTEGER_ERROR_MSG.format(key)
+                    ),
                     None,
                 )
 
             if parameter < 0:
                 return (
-                    action_result.set_status(phantom.APP_ERROR, VMRAY_NEGATIVE_INTEGER_ERROR_MSG.format(key)),
+                    action_result.set_status(
+                        phantom.APP_ERROR, VMRAY_NEGATIVE_INTEGER_ERROR_MSG.format(key)
+                    ),
                     None,
                 )
 
@@ -150,7 +156,9 @@ class VMRayConnector(BaseConnector):
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
             self.save_progress(VMRAY_ERROR_CONNECTIVITY_TEST)
-            return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_SERVER_CONNECTION.format(error_message))
+            return action_result.set_status(
+                phantom.APP_ERROR, VMRAY_ERROR_SERVER_CONNECTION.format(error_message)
+            )
 
         self.save_progress(VMRAY_SUCC_CONNECTIVITY_TEST)
         return action_result.set_status(phantom.APP_SUCCESS)
@@ -172,7 +180,9 @@ class VMRayConnector(BaseConnector):
         except Exception as exc:  # pylint: disable=broad-except
             self._api = None
             error_message = self._get_error_message_from_exception(exc)
-            action_result.set_status(phantom.APP_ERROR, f"Error connecting to server. Details: {error_message}")
+            action_result.set_status(
+                phantom.APP_ERROR, f"Error connecting to server. Details: {error_message}"
+            )
             return (action_result.get_status(), None)
 
     @staticmethod
@@ -186,7 +196,9 @@ class VMRayConnector(BaseConnector):
 
         return timeout
 
-    def _get_sample_by_hash(self, action_result, api: VMRay, hsh: str) -> tuple[bool, list[dict[str, Any]]]:
+    def _get_sample_by_hash(
+        self, action_result, api: VMRay, hsh: str
+    ) -> tuple[bool, list[dict[str, Any]]]:
         self.save_progress(f"Searching for {hsh}")
 
         if len(hsh) == 32:
@@ -209,7 +221,9 @@ class VMRayConnector(BaseConnector):
 
         return phantom.APP_SUCCESS, res
 
-    def _iocs_finished_within_timeout(self, api: VMRay, sample_id: int, timeout: int, time_to_wait_min: int = 30) -> bool:
+    def _iocs_finished_within_timeout(
+        self, api: VMRay, sample_id: int, timeout: int, time_to_wait_min: int = 30
+    ) -> bool:
         seconds_waited = 0
 
         while api.get_sample_iocs(sample_id).get("status", "") != "finished":
@@ -224,7 +238,9 @@ class VMRayConnector(BaseConnector):
 
         return True
 
-    def _vtis_finished_within_timeout(self, api: VMRay, sample_id: int, timeout: int, time_to_wait_min: int = 30) -> bool:
+    def _vtis_finished_within_timeout(
+        self, api: VMRay, sample_id: int, timeout: int, time_to_wait_min: int = 30
+    ) -> bool:
         seconds_waited = 0
 
         while api.get_sample_threat_indicators(sample_id).get("status", "") != "finished":
@@ -239,7 +255,9 @@ class VMRayConnector(BaseConnector):
 
         return True
 
-    def _submission_finished_within_timeout(self, api: VMRay, submission_id: int, timeout: int) -> bool:
+    def _submission_finished_within_timeout(
+        self, api: VMRay, submission_id: int, timeout: int
+    ) -> bool:
         seconds_waited = 0
 
         while not api.is_submission_finished(submission_id):
@@ -283,7 +301,9 @@ class VMRayConnector(BaseConnector):
                 return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_MULTIPART)
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message))
+            return action_result.set_status(
+                phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message)
+            )
 
         self.save_progress("Downloading file")
 
@@ -302,7 +322,9 @@ class VMRayConnector(BaseConnector):
         except Exception as exc:  # pylint: disable=broad-except
             os.remove(zip_file_location)
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, f"{VMRAY_ERROR_OPEN_ZIP}. {error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"{VMRAY_ERROR_OPEN_ZIP}. {error_message}"
+            )
 
         zf_names = zifi.namelist()
 
@@ -322,7 +344,9 @@ class VMRayConnector(BaseConnector):
             if os.path.exists(file_location):
                 os.remove(file_location)
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, f"{VMRAY_ERROR_MALFORMED_ZIP}. {error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"{VMRAY_ERROR_MALFORMED_ZIP}. {error_message}"
+            )
 
         finally:
             zifi.close()
@@ -353,7 +377,9 @@ class VMRayConnector(BaseConnector):
             )
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message))
+            return action_result.set_status(
+                phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message)
+            )
 
         if not vlt_res["succeeded"]:
             try:
@@ -390,16 +416,22 @@ class VMRayConnector(BaseConnector):
             )
 
         if len(vault_info) > 1:
-            self.save_progress(f"Found multiple files for vault_id {vault_id}. Using the first one.")
+            self.save_progress(
+                f"Found multiple files for vault_id {vault_id}. Using the first one."
+            )
 
         if len(vault_info) == 0:
-            return action_result.set_status(phantom.APP_ERROR, f"No sample found for vault_id {vault_id}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"No sample found for vault_id {vault_id}"
+            )
 
         vault_info = vault_info[0]
 
         file_path = vault_info.get("path")
         if not file_path:
-            return action_result.set_status(phantom.APP_ERROR, f"Cannot find a path for vault id {vault_id}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Cannot find a path for vault id {vault_id}"
+            )
 
         self.save_progress(f"Submitting file {vault_id}")
 
@@ -418,13 +450,17 @@ class VMRayConnector(BaseConnector):
         if file_name:
             params["sample_filename_b64enc"] = base64.b64encode(file_name.encode()).decode()
         elif vault_info.get("name"):
-            params["sample_filename_b64enc"] = base64.b64encode(vault_info["name"].encode()).decode()
+            params["sample_filename_b64enc"] = base64.b64encode(
+                vault_info["name"].encode()
+            ).decode()
 
         try:
             res = api.submit_file(file_path, params=params)
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, f"{VMRAY_ERROR_SUBMIT_FILE}. Details: {error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"{VMRAY_ERROR_SUBMIT_FILE}. Details: {error_message}"
+            )
 
         try:
             if res["errors"]:
@@ -435,7 +471,9 @@ class VMRayConnector(BaseConnector):
             submission_url = res["submissions"][0]["submission_webif_url"]
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message))
+            return action_result.set_status(
+                phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message)
+            )
 
         submission_finished = True
 
@@ -467,7 +505,9 @@ class VMRayConnector(BaseConnector):
                 )
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message))
+            return action_result.set_status(
+                phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message)
+            )
 
         action_result.update_summary(
             {
@@ -503,7 +543,9 @@ class VMRayConnector(BaseConnector):
             res = api.submit_url(url, params=params)
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, f"{VMRAY_ERROR_SUBMIT_FILE}. Details: {error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"{VMRAY_ERROR_SUBMIT_FILE}. Details: {error_message}"
+            )
 
         try:
             if res["errors"]:
@@ -514,7 +556,9 @@ class VMRayConnector(BaseConnector):
             submission_url = res["submissions"][0]["submission_webif_url"]
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message))
+            return action_result.set_status(
+                phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message)
+            )
 
         submission_finished = True
 
@@ -546,7 +590,9 @@ class VMRayConnector(BaseConnector):
                 )
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message))
+            return action_result.set_status(
+                phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message)
+            )
 
         action_result.update_summary(
             {
@@ -593,7 +639,9 @@ class VMRayConnector(BaseConnector):
         if api is None:
             return (status, None)
 
-        ret_val, sample_id = self._validate_integer(action_result, param["sample_id"], "'sample_id' action parameter")
+        ret_val, sample_id = self._validate_integer(
+            action_result, param["sample_id"], "'sample_id' action parameter"
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         timeout = self._get_timeout(param)
@@ -666,7 +714,9 @@ class VMRayConnector(BaseConnector):
         if api is None:
             return (status, None)
 
-        ret_val, sample_id = self._validate_integer(action_result, param["sample_id"], "'sample_id' action parameter")
+        ret_val, sample_id = self._validate_integer(
+            action_result, param["sample_id"], "'sample_id' action parameter"
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         timeout = self._get_timeout(param)
@@ -788,7 +838,9 @@ class VMRayConnector(BaseConnector):
 
     def _handle_get_report(self, param: dict[str, Any]) -> bool:
         action_result = self.add_action_result(ActionResult(dict(param)))
-        ret_val, submission_id = self._validate_integer(action_result, param["submission_id"], "'submission_id' action parameter")
+        ret_val, submission_id = self._validate_integer(
+            action_result, param["submission_id"], "'submission_id' action parameter"
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         timeout = self._get_timeout(param)
@@ -809,7 +861,9 @@ class VMRayConnector(BaseConnector):
             submission_url = res["submission_url"]
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message))
+            return action_result.set_status(
+                phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message)
+            )
 
         for analysis in analyses:
             action_result.add_data({"analysis": analysis})
@@ -852,7 +906,9 @@ class VMRayConnector(BaseConnector):
             sample_id = res[0]["sample_id"]
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message))
+            return action_result.set_status(
+                phantom.APP_ERROR, VMRAY_ERROR_SERVER_RES.format(error_message)
+            )
 
         has_finished_submission = False
         seconds_waited = 0
@@ -861,7 +917,9 @@ class VMRayConnector(BaseConnector):
             if not submissions:
                 return action_result.set_status(phantom.APP_ERROR, VMRAY_ERROR_NO_SUBMISSIONS)
 
-            has_finished_submission = any([sub.get("submission_finished", False) for sub in submissions])
+            has_finished_submission = any(
+                [sub.get("submission_finished", False) for sub in submissions]
+            )
 
             if has_finished_submission or timeout == 0:
                 break
@@ -903,7 +961,9 @@ class VMRayConnector(BaseConnector):
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
-    def _get_ordered_screenshot_file_names(self, action_result: "ActionResult", archive: "zipfile.ZipFile") -> tuple[bool, Optional[list[str]]]:
+    def _get_ordered_screenshot_file_names(
+        self, action_result: "ActionResult", archive: "zipfile.ZipFile"
+    ) -> tuple[bool, Optional[list[str]]]:
         """
         Return a list with screenshot file names ordered by the order they have been taken in during the analysis.
         """
@@ -918,7 +978,12 @@ class VMRayConnector(BaseConnector):
                     ordered_screenshots.append(log_entry.filename)
         except Exception as exc:
             error_message = self._get_error_message_from_exception(exc)
-            return (action_result.set_status(phantom.APP_ERROR, f"{VMRAY_ERROR_EXTRACTING_SCREENSHOTS}. {error_message}"), None)
+            return (
+                action_result.set_status(
+                    phantom.APP_ERROR, f"{VMRAY_ERROR_EXTRACTING_SCREENSHOTS}. {error_message}"
+                ),
+                None,
+            )
         return phantom.APP_SUCCESS, ordered_screenshots
 
     def _convert_to_vault_file_name(self, file_name: str, analysis_id: int, index: int) -> str:
@@ -931,7 +996,9 @@ class VMRayConnector(BaseConnector):
         """
         return f"analysis_{analysis_id}_screenshot_{index}{os.path.splitext(file_name)[1]}"
 
-    def _download_screenshots(self, action_result: "ActionResult", analysis_id: int) -> tuple[bool, Optional[BinaryIO]]:
+    def _download_screenshots(
+        self, action_result: "ActionResult", analysis_id: int
+    ) -> tuple[bool, Optional[BinaryIO]]:
         status, api = self._get_api(action_result)
         if api is None:
             return status, None
@@ -939,30 +1006,48 @@ class VMRayConnector(BaseConnector):
             screenshots_zip_file = api.get_screenshots(analysis_id)
         except Exception as exc:  # pylint: disable=broad-except
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, f"{VMRAY_ERROR_DOWNLOAD_FAILED}. {error_message}"), None
+            return action_result.set_status(
+                phantom.APP_ERROR, f"{VMRAY_ERROR_DOWNLOAD_FAILED}. {error_message}"
+            ), None
         return phantom.APP_SUCCESS, screenshots_zip_file
 
-    def _add_screenshots_to_vault(self, action_result: "ActionResult", screenshots_zip_file: BinaryIO, analysis_id: int) -> bool:
+    def _add_screenshots_to_vault(
+        self, action_result: "ActionResult", screenshots_zip_file: BinaryIO, analysis_id: int
+    ) -> bool:
         try:
             with zipfile.ZipFile(screenshots_zip_file) as screenshots_archive:
-                ret_val, ordered_screenshots = self._get_ordered_screenshot_file_names(action_result, screenshots_archive)
+                ret_val, ordered_screenshots = self._get_ordered_screenshot_file_names(
+                    action_result, screenshots_archive
+                )
                 if phantom.is_fail(ret_val):
                     return action_result.get_status()
                 for index, file_name in enumerate(ordered_screenshots):
-                    screenshot_data = screenshots_archive.read(os.path.join("screenshots", file_name))
-                    vault_file_name = self._convert_to_vault_file_name(file_name, analysis_id, index)
-                    resp = Vault.create_attachment(screenshot_data, self.get_container_id(), file_name=vault_file_name)
-                    action_result.add_data({"vault_id": resp.get("vault_id"), "file_name": vault_file_name})
+                    screenshot_data = screenshots_archive.read(
+                        os.path.join("screenshots", file_name)
+                    )
+                    vault_file_name = self._convert_to_vault_file_name(
+                        file_name, analysis_id, index
+                    )
+                    resp = Vault.create_attachment(
+                        screenshot_data, self.get_container_id(), file_name=vault_file_name
+                    )
+                    action_result.add_data(
+                        {"vault_id": resp.get("vault_id"), "file_name": vault_file_name}
+                    )
                 action_result.update_summary({"downloaded_screenshots": len(ordered_screenshots)})
         except Exception as exc:
             error_message = self._get_error_message_from_exception(exc)
-            return action_result.set_status(phantom.APP_ERROR, f"{VMRAY_ERROR_EXTRACTING_SCREENSHOTS}. {error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"{VMRAY_ERROR_EXTRACTING_SCREENSHOTS}. {error_message}"
+            )
         return phantom.APP_SUCCESS
 
     def _handle_get_screenshots(self, param: dict[str, Any]) -> bool:
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        ret_val, analysis_id = self._validate_integer(action_result, param["analysis_id"], "'analysis_id' action parameter")
+        ret_val, analysis_id = self._validate_integer(
+            action_result, param["analysis_id"], "'analysis_id' action parameter"
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 

@@ -8,7 +8,6 @@ from argparse import FileType
 from collections.abc import Iterator
 from typing import Any, BinaryIO, Optional, Union
 
-
 try:
     from rest_api import VMRayRESTAPI, VMRayRESTAPIError  # pylint: disable=import-error
 except ModuleNotFoundError:

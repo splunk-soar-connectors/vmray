@@ -64,7 +64,6 @@ from vmray_consts import (
 )
 from vmray_utils import ScreenshotLogEntry  # pylint: disable=wrong-import-order
 
-
 # pylint: enable=import-error
 
 

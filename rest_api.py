@@ -13,7 +13,6 @@ import requests
 
 from vmray_version import __VERSION__
 
-
 try:
     import urlparse  # pylint: disable=vmray-wrong-import-order
 except ImportError:
@@ -97,9 +96,9 @@ class VMRayRESTAPI:
 
         if params is not None:
             for key, value in params.items():
-                if isinstance(value, (datetime.date, datetime.datetime, float, int)):
-                    req_params[key] = str(value)
-                elif isinstance(value, str):
+                if isinstance(value, (datetime.date, datetime.datetime, float, int)) or isinstance(
+                    value, str
+                ):
                     req_params[key] = str(value)
                 elif hasattr(value, "read"):
                     filename = os.path.split(value.name)[1]

@@ -15,7 +15,6 @@ import pytest
 
 from vmray_utils import ScreenshotLogEntry
 
-
 FILENAMES = ["aaaa.jpg", "bbbb.jpg", "cccc.jpg"]
 
 

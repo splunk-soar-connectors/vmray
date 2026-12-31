@@ -356,7 +356,7 @@ class VMRayConnector(BaseConnector):
             phantom_sampletypes = []
             for sample_type in vmray_sampletypes:
                 # sample type could be `custom` or `unknown`
-                if sample_type not in SAMPLE_TYPE_MAPPING.keys():
+                if sample_type not in SAMPLE_TYPE_MAPPING:
                     continue
 
                 phantom_sampletypes.append(SAMPLE_TYPE_MAPPING[sample_type])

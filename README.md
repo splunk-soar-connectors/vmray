@@ -1,7 +1,7 @@
 # VMRay
 
 Publisher: VMRay <br>
-Connector Version: 2.6.2 <br>
+Connector Version: 2.6.3 <br>
 Product Vendor: VMRay GmbH <br>
 Product Name: VMRay Platform <br>
 Minimum Product Version: 7.0.0

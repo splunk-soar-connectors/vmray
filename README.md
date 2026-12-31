@@ -4,7 +4,7 @@ Publisher: VMRay <br>
 Connector Version: 2.6.2 <br>
 Product Vendor: VMRay GmbH <br>
 Product Name: VMRay Platform <br>
-Minimum Product Version: 6.3.0
+Minimum Product Version: 7.0.0
 
 This app enables you to detonate files and URLs, and perform investigative actions, using the VMRay Platform, thereby giving you automated analysis and advanced threat detection through an agentless hypervisor-based sandbox
 

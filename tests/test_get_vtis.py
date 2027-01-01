@@ -1,4 +1,4 @@
-# File: test_get_vtis.py
+# This source file is test_get_vtis.py.
 #
 # Copyright (c) VMRay GmbH 2017-2026
 #

@@ -1,4 +1,4 @@
-# File: test_rest_api_get_iocs.py
+# This source file is test_rest_api_get_iocs.py.
 #
 # Copyright (c) VMRay GmbH 2017-2026
 #

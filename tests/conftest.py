@@ -1,4 +1,4 @@
-# File: conftest.py
+# This source file is conftest.py.
 #
 # Copyright (c) VMRay GmbH 2017-2026
 #

@@ -1,4 +1,4 @@
-# File: vmray_consts.py
+# This source file is vmray_consts.py.
 #
 # Copyright (c) VMRay GmbH 2017-2026
 #

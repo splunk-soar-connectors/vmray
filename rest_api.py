@@ -1,4 +1,4 @@
-# File: rest_api.py
+# This source file is rest_api.py.
 #
 # Copyright (c) VMRay GmbH 2017-2026
 #

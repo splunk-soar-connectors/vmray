@@ -1,4 +1,4 @@
-# File: test_user_agent.py
+# This source file is test_user_agent.py.
 #
 # Copyright (c) VMRay GmbH 2017-2026
 #

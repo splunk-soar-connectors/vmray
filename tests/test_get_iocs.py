@@ -1,4 +1,4 @@
-# File: test_get_iocs.py
+# This source file is test_get_iocs.py.
 #
 # Copyright (c) VMRay GmbH 2017-2026
 #

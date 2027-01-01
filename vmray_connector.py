@@ -1,4 +1,4 @@
-# File: vmray_connector.py
+# This source file is vmray_connector.py.
 #
 # Copyright (c) VMRay GmbH 2017-2026
 #

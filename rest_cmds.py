@@ -1,4 +1,4 @@
-# File: rest_cmds.py
+# This source file is rest_cmds.py.
 #
 # Copyright (c) VMRay GmbH 2017-2026
 #

@@ -1,4 +1,4 @@
-# File: data_for_testing.py
+# This source file is data_for_testing.py.
 #
 # Copyright (c) VMRay GmbH 2017-2026
 #
